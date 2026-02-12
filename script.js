@@ -95,16 +95,16 @@ const SHHYONG_MESSAGES = {
 
 const ANNIE_MESSAGES = {
     focus: [
-        "Hi guys! Let's focus on the big picture. Global success! 🌎",
-        "Keep going! New York, Paris, Seoul... we're taking over.",
-        "Work hard, play hard. But first, work hard!",
-        "Think global. Act local. Focus now."
+        "Honey, focus on me... and the work. Global standard, remember? 😉",
+        "Don't look at Shhyong. Look at me. I'm the one who can satisfy you.",
+        "Work hard for me, Boss. My body... and mind are waiting.",
+        "I want to give you everything... but first, let's finish this task. 😘"
     ],
     break: [
-        "Good job! How about a coffee break? ☕",
-        "Relax. Recharge. Ready for the next round?",
-        "Great work team! Let's take five.",
-        "You're doing great. Take a deep breath."
+        "Good job, Darling. You look so sexy when you focus.",
+        "Forget the past (10 years). Think about our future. Just us.",
+        "I'm jealous... you're working too hard. Pay attention to Annie now.",
+        "Relax, Honey. Let me show you what 'Global Service' means. 💋"
     ]
 };
 
@@ -119,7 +119,7 @@ const CHARACTERS = {
     annie: {
         name: "Annie",
         messages: ANNIE_MESSAGES,
-        greeting: "Hi guys! I'm Annie. New here! Let's make something amazing together! ✨",
+        greeting: "Hi, Honey... (leaning in) I've been waiting for you. Forget the others. I'm all yours. 💋",
         color: "teal",
         image: "annie_character.png"
     },
@@ -153,7 +153,7 @@ const CHARACTERS = {
     }
 };
 
-let currentCharacter = 'shhyong';
+let currentCharacter = 'annie'; // Default character is now Annie
 
 // 프로그레스 바 초기화
 progressRing.style.strokeDasharray = CIRCUMFERENCE;
