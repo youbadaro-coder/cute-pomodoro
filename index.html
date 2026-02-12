@@ -61,12 +61,45 @@
 
     <main class="glass cute-shadow w-full max-w-md rounded-[40px] p-8 text-center relative overflow-hidden">
         <!-- 상단 헤더 -->
-        <div class="flex flex-col items-center gap-2 mb-8">
+        <div class="flex flex-col items-center gap-2 mb-6">
             <div class="bg-pink-500/10 text-pink-400 px-4 py-1 rounded-full text-sm font-bold border border-pink-500/20 inline-block animate-bounce-subtle"
                 id="status-badge">
                 FOCUS TIME 🎯
             </div>
-            <h1 class="text-2xl font-bold tracking-tight text-pink-100">코다리 뽀모도로</h1>
+            <h1 class="text-2xl font-bold tracking-tight text-pink-100 mb-2">코다리 뽀모도로</h1>
+
+            <!-- 캐릭터 선택 -->
+            <div class="flex gap-2 bg-slate-800/50 p-1.5 rounded-2xl backdrop-blur-sm border border-white/5">
+                <!-- 코다리 부장 -->
+                <button
+                    class="character-btn w-12 h-12 rounded-full overflow-hidden border-2 border-transparent hover:scale-110 transition-transform duration-200"
+                    data-char="kodari">
+                    <img src="https://raw.githubusercontent.com/wonseokjung/solopreneur-ai-agents/main/agents/kodari/assets/kodari_salute.png"
+                        alt="Kodari" class="w-full h-full object-cover">
+                </button>
+                <!-- 애니 (신입) -->
+                <button
+                    class="character-btn w-12 h-12 rounded-full overflow-hidden border-2 border-transparent hover:scale-110 transition-transform duration-200"
+                    data-char="annie">
+                    <img src="annie_character.png" alt="Annie" class="w-full h-full object-cover">
+                </button>
+                <!--
+                <button class="character-btn w-10 h-10 rounded-xl overflow-hidden border-2 border-transparent opacity-50 hover:opacity-100 transition-all hover:scale-105 active:scale-95" data-char="trump" title="Trump">
+                    <img src="trump_character.png" class="w-full h-full object-cover">
+                </button>
+                <button class="character-btn w-10 h-10 rounded-xl overflow-hidden border-2 border-transparent opacity-50 hover:opacity-100 transition-all hover:scale-105 active:scale-95" data-char="yoon" title="Yoon">
+                    <img src="yoon_character.png" class="w-full h-full object-cover">
+                </button>
+                <button class="character-btn w-10 h-10 rounded-xl overflow-hidden border-2 border-transparent opacity-50 hover:opacity-100 transition-all hover:scale-105 active:scale-95" data-char="zuckerberg" title="Zuckerberg">
+                    <img src="zuckerberg_character.png" class="w-full h-full object-cover">
+                </button>
+                -->
+                <button
+                    class="character-btn w-10 h-10 rounded-xl overflow-hidden border-2 border-pink-500 transition-all hover:scale-105 active:scale-95"
+                    data-char="shhyong" title="Shhyong Team Leader">
+                    <img src="shhyong_character.png" class="w-full h-full object-cover">
+                </button>
+            </div>
         </div>
 
         <!-- 타이머 메인 섹션 -->
@@ -155,13 +188,17 @@
 
         <!-- 하단 코다리 메시지 -->
         <div class="mt-8 pt-6 border-t border-white/5 flex items-center gap-3 text-left">
-            <div class="w-10 h-10 rounded-full bg-slate-700 overflow-hidden flex-shrink-0">
-                <img src="https://raw.githubusercontent.com/wonseokjung/solopreneur-ai-agents/main/agents/kodari/assets/kodari_salute.png"
-                    alt="코다리" class="w-full h-full object-cover">
+            <div class="w-10 h-10 rounded-full bg-slate-700 overflow-hidden flex-shrink-0 border border-white/10">
+                <img id="current-char-img"
+                    src="https://raw.githubusercontent.com/wonseokjung/solopreneur-ai-agents/main/agents/kodari/assets/kodari_salute.png"
+                    alt="Character" class="w-full h-full object-cover">
             </div>
-            <p class="text-xs text-slate-400 line-clamp-2" id="kodari-msg">
-                "대표님, 지금 이 25분이 대표님의 미래를 바꿉니다! 집중 가즈아!"
-            </p>
+            <div class="flex flex-col">
+                <span id="char-name" class="text-[10px] font-bold text-pink-400 mb-0.5">KODARI</span>
+                <p class="text-xs text-slate-400 line-clamp-2" id="kodari-msg">
+                    "대표님, 지금 이 25분이 대표님의 미래를 바꿉니다! 집중 가즈아!"
+                </p>
+            </div>
         </div>
     </main>
 

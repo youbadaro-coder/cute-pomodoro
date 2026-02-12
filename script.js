@@ -33,6 +33,128 @@ const KODARI_MESSAGES = {
     ]
 };
 
+const TRUMP_MESSAGES = {
+    focus: [
+        "We are going to have the BEST focus session in history, believe me! 🇺🇸",
+        "Make your productivity GREAT again!",
+        "China is working hard, but you are working HARDER!",
+        "I know focus, I have the best focus. Nobody focuses better than me."
+    ],
+    break: [
+        "Take a break. It's going to be a beautiful break, huge break!",
+        "You earned this break. The fake news won't tell you that, but I will.",
+        "Grab a covfefe. You need it.",
+        "We are winning so much, we need a break from winning!"
+    ]
+};
+
+const YOON_MESSAGES = {
+    focus: [
+        "지금은 집중할 시간입니다. 법과 원칙에 따라 확실하게 처리합시다.",
+        "공정과 상식으로 이 업무를 완수해야 합니다.",
+        "저도 밤새워 수사... 아니, 일했습니다. 함께 하시죠.",
+        "이 25분, 확실하게 마무리 짓겠습니다."
+    ],
+    break: [
+        "휴식도 원칙입니다. 잠시 머리를 식히시죠. 🍶",
+        "김치찌개에 소주 한 잔... 생각나지만 일단 커피로 대신합시다.",
+        "격무에 시달리는 여러분, 잠시 쉬어가십시오.",
+        "도어스테핑은 잠시 멈추고 휴식을 취하겠습니다."
+    ]
+};
+
+const ZUCKERBERG_MESSAGES = {
+    focus: [
+        "Connecting people requires focus. Let's build the future. 👽",
+        "Our data shows that 25 minutes of focus increases efficiency by 400%.",
+        "I was human once... I mean, let's work hard like humans do.",
+        "Metaverse awaits your contribution. Focus now."
+    ],
+    break: [
+        "Recharging batteries... I mean, take a rest.",
+        "Smoked meats needed. taking a break.",
+        "Update installed. System restarting... Enjoy your break.",
+        "Let's socialize... digitally, of course."
+    ]
+};
+
+const SHHYONG_MESSAGES = {
+    focus: [
+        "자기야, 그거 알아? 참을수록 나중에 더 좋은 거. (윙크)",
+        "상철 씨가 지금 그 에너지로 일하면... 오늘 대박 날 텐데? 보여줘.",
+        "지금은 안 돼. 다 끝내고... 내가 책임질게. 약속해.",
+        "하... 자기야, 나 힘들게 하지 마. 일단 일부터 끝내자. 응?"
+    ],
+    break: [
+        "많이 힘들었지? 이제 내가 달래줄게... (토닥토닥)",
+        "자기야, 심호흡 해봐. 후... 그렇지. 아직은 참아야 해.",
+        "상철 씨, 정말 대단해. 이따가 상 줄게. 기대해도 좋아.",
+        "10년 동안 이런 적 많았잖아. 우린 프로니까... 조금만 더 참자."
+    ]
+};
+
+const ANNIE_MESSAGES = {
+    focus: [
+        "Hi guys! Let's focus on the big picture. Global success! 🌎",
+        "Keep going! New York, Paris, Seoul... we're taking over.",
+        "Work hard, play hard. But first, work hard!",
+        "Think global. Act local. Focus now."
+    ],
+    break: [
+        "Good job! How about a coffee break? ☕",
+        "Relax. Recharge. Ready for the next round?",
+        "Great work team! Let's take five.",
+        "You're doing great. Take a deep breath."
+    ]
+};
+
+const CHARACTERS = {
+    kodari: {
+        name: "KODARI",
+        messages: KODARI_MESSAGES,
+        greeting: "충성! 코다리 출근했습니다! 무엇을 도와드릴까요?",
+        color: "pink",
+        image: "https://raw.githubusercontent.com/wonseokjung/solopreneur-ai-agents/main/agents/kodari/assets/kodari_salute.png"
+    },
+    annie: {
+        name: "Annie",
+        messages: ANNIE_MESSAGES,
+        greeting: "Hi guys! I'm Annie. New here! Let's make something amazing together! ✨",
+        color: "teal",
+        image: "annie_character.png"
+    },
+    trump: {
+        name: "TRUMP",
+        messages: TRUMP_MESSAGES,
+        greeting: "Hello! I am here. We are going to do great things. Believe me.",
+        color: "blue",
+        image: "trump_character.png"
+    },
+    yoon: {
+        name: "YOON",
+        messages: YOON_MESSAGES,
+        greeting: "반갑습니다. 공정과 상식으로 업무를 시작합시다.",
+        color: "indigo",
+        image: "yoon_character.png"
+    },
+    zuckerberg: {
+        name: "ZUCK",
+        messages: ZUCKERBERG_MESSAGES,
+        greeting: "Hello world. I am online. Ready to connect?",
+        color: "sky",
+        image: "zuckerberg_character.png"
+    },
+    shhyong: {
+        name: "Shhyong",
+        messages: SHHYONG_MESSAGES,
+        greeting: "자기야... 많이 힘들어? (걱정스러운 눈빛) 일단 앉아봐. 일 끝내고 해결하자. 내가 도와줄게.",
+        color: "red",
+        image: "shhyong_character.png"
+    }
+};
+
+let currentCharacter = 'shhyong';
+
 // 프로그레스 바 초기화
 progressRing.style.strokeDasharray = CIRCUMFERENCE;
 
@@ -63,7 +185,7 @@ function startTimer() {
             sessionCompleted();
         }
     }, 1000);
-    updateKodariMsg();
+    updateCharacterMsg();
 }
 
 function pauseTimer() {
@@ -163,20 +285,70 @@ function updateUIForMode() {
         breakTab.className = "flex-1 py-2 text-sm font-bold rounded-lg bg-emerald-500/20 text-emerald-200 transition-all";
         focusTab.className = "flex-1 py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition-all";
     }
-    updateKodariMsg();
+    updateCharacterMsg();
 }
 
-function updateKodariMsg() {
-    const msgs = isFocusSession ? KODARI_MESSAGES.focus : KODARI_MESSAGES.break;
+function updateCharacterMsg() {
+    const charData = CHARACTERS[currentCharacter];
+    const msgs = isFocusSession ? charData.messages.focus : charData.messages.break;
     const randomMsg = msgs[Math.floor(Math.random() * msgs.length)];
+
+    // 메시지 요소 업데이트
     kodariMsg.textContent = `"${randomMsg}"`;
+
+    // 캐릭터 이름 업데이트
+    const nameEl = document.getElementById('char-name');
+    if (nameEl) nameEl.textContent = charData.name;
+
+    // 캐릭터 이미지 업데이트
+    const imgEl = document.getElementById('current-char-img');
+    if (imgEl) imgEl.src = charData.image;
+
+    // 텍스트 색상 업데이트 (선택 사항)
+    if (nameEl) {
+        // 간단하게 핑크/블루 등 클래스 교체 로직을 넣을 수도 있지만
+        // 여기서는 기본 핑크색 유지하거나, 필요시 동적 변경
+        // nameEl.className = `text-[10px] font-bold text-${charData.color}-400 mb-0.5`; 
+    }
+}
+
+function switchCharacter(charKey) {
+    if (!CHARACTERS[charKey]) return;
+    currentCharacter = charKey;
+
+    // 버튼 스타일 업데이트
+    document.querySelectorAll('.character-btn').forEach(btn => {
+        if (btn.dataset.char === charKey) {
+            btn.classList.remove('opacity-50', 'border-transparent');
+            btn.classList.add('border-pink-500'); // 선택된 느낌 (핑크 테두리 통일)
+        } else {
+            btn.classList.add('opacity-50', 'border-transparent');
+            btn.classList.remove('border-pink-500');
+        }
+    });
+
+    // 캐릭터 이름 업데이트
+    const nameEl = document.getElementById('char-name');
+    if (nameEl) nameEl.textContent = CHARACTERS[charKey].name;
+
+    // 캐릭터 이미지 업데이트
+    const imgEl = document.getElementById('current-char-img');
+    if (imgEl) imgEl.src = CHARACTERS[charKey].image;
+
+    // 인사말 출력
+    kodariMsg.textContent = `"${CHARACTERS[charKey].greeting}"`;
 }
 
 function init() {
     updateTimerDisplay();
-    updateProgress(1);
-    updateKodariMsg();
+    updateProgress(1); // 초기화
+    updateCharacterMsg();
     updateWeeklyChart();
+
+    // 쑝팀장 자동 시작 (User Request: "Run, press it automatically")
+    if (currentCharacter === 'shhyong') {
+        startTimer();
+    }
     const todayIndex = (new Date().getDay() + 6) % 7;
     totalSessions = weeklyData[todayIndex];
     sessionCountDisplay.textContent = `Today: ${totalSessions} sessions`;
@@ -187,5 +359,14 @@ pauseBtn.addEventListener('click', pauseTimer);
 resetBtn.addEventListener('click', resetTimer);
 focusTab.addEventListener('click', () => { if (!timerId) switchToFocus(); });
 breakTab.addEventListener('click', () => { if (!timerId) switchToBreak(); });
+
+// 캐릭터 선택 이벤트 리스너
+document.querySelectorAll('.character-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        // 버튼 클릭 시의 애니메이션이나 효과가 필요하다면 추가
+        const charKey = btn.dataset.char;
+        switchCharacter(charKey);
+    });
+});
 
 init();
